@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UX検定 単語帳（6択・ラジオ式）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>UX検定 単語帳</h1>
+    <button id="menuButton" class="icon">☰ 設定</button>
+  </header>
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2>設定</h2>
+        <button id="closeDrawer" class="icon">×</button>
+      </div>
+      <label class="row"><input type="checkbox" id="examMode"> 試験モード</label>
+      <label class="row"><input type="checkbox" id="timerToggle" checked> 制限時間オン</label>
+      <label class="row">制限時間（秒）<input type="number" id="seconds" value="20" min="5" max="180"></label>
+    </div>
+  </aside>
+  <main class="container">
+    <section id="intro" class="card">
+      <p>開始を押すと 6択ラジオ式で出題します。</p>
+      <button id="startButton" class="btn primary">開始</button>
+    </section>
+    <section id="quiz" class="card hidden">
+      <div class="status">
+        <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="counter"><span id="progressText"></span>・<span id="timer"></span></div>
+      </div>
+      <h2 id="questionText" class="question"></h2>
+      <form id="options" class="options"></form>
+      <div class="actions">
+        <button id="nextBtn" class="btn primary" type="button">次へ</button>
+      </div>
+    </section>
+    <section id="result" class="card hidden">
+      <h2>結果</h2>
+      <p id="scoreLine"></p>
+      <h3>カテゴリ別正答率</h3>
+      <div id="categoryStats" class="stats"></div>
+      <h3>間違えた問題</h3>
+      <div id="reviewList" class="review"></div>
+      <div class="actions">
+        <button id="retryWrong" class="btn secondary" type="button">誤答のみ再挑戦</button>
+        <button id="retryAll" class="btn primary" type="button">もう一度</button>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer">© 2025 UX Flashcards</footer>
+  <script src="script.js"></script>
+</body>
+</html>
